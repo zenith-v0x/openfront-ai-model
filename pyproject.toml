@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openfront-ai-model"
+version = "0.1.0"
+description = "Inference-only Python strategy for the OpenFront headless client, running djmango/openfront-rl ppo_v11 via ONNX"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+# The headless client is a sibling editable install (see README "Setup"):
+#   pip install -e ../openfront_headless_client
+# It is declared here so pip resolves it if published; locally the editable
+# install above satisfies it. Core imports of this package's obs/decode
+# modules do not need it; only strategy.py does.
+dependencies = [
+  "openfront-headless-client>=0.1.0",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Inference runtime. Core client and the obs/decode helpers work without it;
+# only ONNXPolicyStrategy needs onnxruntime. huggingface_hub is for
+# --model-id downloads.
+ai = ["onnxruntime>=1.17", "huggingface_hub>=0.24"]
+# ONNX export from the HF safetensors checkpoints (scripts/export_onnx.py).
+# Heavy; only needed once to produce local ONNX files.
+export = ["torch>=2.2", "safetensors>=0.4", "onnx>=1.16", "huggingface_hub>=0.24"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+openfront-ai = "openfront_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

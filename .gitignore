@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# Downloaded / exported model weights (HF repos are MIT; fetch, don't vendor)
+*.safetensors
+*.onnx
+*.onnx.data
+models/
+weights/
+hf-cache/
+# Local run artifacts
+*.jsonl
+tmp/
